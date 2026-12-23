@@ -18,6 +18,7 @@
       <nav aria-label="Primary navigation">
         <button class="nav-link active" type="button" data-view="scanner">Scanner</button>
         <button class="nav-link" type="button" data-view="guide">Safety guide</button>
+        <button class="nav-link" type="button" data-view="directory">Community directory</button>
       </nav>
       <div class="status-pill"><span></span> Protected</div>
     </header>
@@ -113,10 +114,90 @@
         </div>
         <button class="scan-button guide-button" type="button" id="return-scanner">Scan a suspicious post</button>
       </section>
+
+      <section class="directory" id="directory-view" hidden>
+        <div class="eyebrow"><span>COMMUNITY</span> RESOURCE DIRECTORY</div>
+        <h1>Knowledge starts <em>with community.</em></h1>
+        <p class="subtitle">A community-guided place to organize publicly shareable resources, with their stewards and context.</p>
+
+        <div class="directory-notice" role="note">
+          <strong>Local prototype — not a secure community database.</strong>
+          <span>Entries are saved only in this browser. Add public resources only. Do not enter sacred, restricted, personal, or confidential knowledge. This prototype does not verify consent or enforce access permissions.</span>
+        </div>
+
+        <div class="directory-toolbar">
+          <label class="search-wrap" for="resource-search">
+            <span class="visually-hidden">Search community resources</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="resource-search" type="search" placeholder="Search resources…" />
+          </label>
+          <label class="filter-label" for="resource-category-filter">Category</label>
+          <select id="resource-category-filter">
+            <option value="all">All categories</option>
+            <option value="Language">Language</option>
+            <option value="Culture & archives">Culture &amp; archives</option>
+            <option value="Land & environment">Land &amp; environment</option>
+            <option value="Community services">Community services</option>
+            <option value="Learning & research">Learning &amp; research</option>
+          </select>
+          <button class="scan-button add-resource-button" id="open-resource-form" type="button">Add a resource</button>
+        </div>
+
+        <div class="resource-list" id="resource-list" aria-live="polite"></div>
+        <p class="resource-count" id="resource-count"></p>
+
+        <form class="resource-form" id="resource-form" hidden>
+          <div class="form-heading">
+            <div>
+              <span class="step">COMMUNITY SUBMISSION</span>
+              <h2>Add a public resource</h2>
+            </div>
+            <button type="button" class="close-form" id="close-resource-form" aria-label="Close form">×</button>
+          </div>
+          <p>Share only information already approved for public access. Avoid posting traditional knowledge or community records that need permission or protection.</p>
+          <label>
+            Resource name
+            <input name="title" required maxlength="100" placeholder="e.g. Community language learning guide" />
+          </label>
+          <div class="form-row">
+            <label>
+              Category
+              <select name="category" required>
+                <option value="">Choose a category</option>
+                <option>Language</option>
+                <option>Culture & archives</option>
+                <option>Land & environment</option>
+                <option>Community services</option>
+                <option>Learning & research</option>
+              </select>
+            </label>
+            <label>
+              Community or steward
+              <input name="steward" required maxlength="100" placeholder="Who maintains this resource?" />
+            </label>
+          </div>
+          <label>
+            Short description
+            <textarea name="description" required maxlength="400" rows="3" placeholder="Describe the resource without including protected knowledge."></textarea>
+          </label>
+          <label>
+            Public link <span class="optional">(optional)</span>
+            <input name="url" type="url" maxlength="500" placeholder="https://…" />
+          </label>
+          <label class="consent-check">
+            <input name="consent" type="checkbox" required />
+            <span>I have permission to share this resource publicly and confirm it contains no restricted or sensitive community knowledge.</span>
+          </label>
+          <div class="form-actions">
+            <p id="form-message" role="status"></p>
+            <button class="scan-button" type="submit">Save on this device</button>
+          </div>
+        </form>
+      </section>
     </main>
 
     <footer>
-      <p>Built for safer communities. Your text stays in this browser.</p>
+      <p>Built for safer communities. Scanner text and directory entries stay in this browser.</p>
     </footer>
 
     <script type="module" src="./app.js"></script>
