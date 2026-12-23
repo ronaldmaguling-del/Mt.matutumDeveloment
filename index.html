@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07172f" />
+    <title>Lunsod Safety — Anti-AI Scam Scanner</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Lunsod Safety home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M16 3 27 7v7c0 7.7-4.7 12.8-11 15-6.3-2.2-11-7.3-11-15V7l11-4Z"/><path d="M11.5 16.2 14.5 19l6.5-7"/></svg>
+        </span>
+        <span>Lunsod <strong>Safety</strong></span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <button class="nav-link active" type="button" data-view="scanner">Scanner</button>
+        <button class="nav-link" type="button" data-view="guide">Safety guide</button>
+        <button class="nav-link" type="button" data-view="directory">Community directory</button>
+      </nav>
+      <div class="status-pill"><span></span> Protected</div>
+    </header>
+
+    <main>
+      <section class="hero" id="scanner-view">
+        <div class="eyebrow"><span>AI-POWERED</span> COMMUNITY PROTECTION</div>
+        <h1>Spot scams before they <em>spot you.</em></h1>
+        <p class="subtitle">Check suspicious messages, profiles, links, and posts. Get a clear risk assessment in seconds.</p>
+
+        <div class="scanner-card">
+          <div class="card-heading">
+            <div>
+              <span class="step">01</span>
+              <h2>Paste a suspicious post or message</h2>
+            </div>
+            <button class="example-button" id="example-button" type="button">Try an example</button>
+          </div>
+
+          <label class="input-wrap" for="message-input">
+            <textarea id="message-input" maxlength="5000" placeholder="Paste a message, profile bio, or link here…"></textarea>
+            <span class="char-count"><b id="char-count">0</b>/5000</span>
+          </label>
+
+          <div class="scan-footer">
+            <div class="platform-select">
+              <span>Platform</span>
+              <div class="platform-options" role="radiogroup" aria-label="Social platform">
+                <button type="button" class="platform active" data-platform="Facebook" aria-pressed="true">Facebook</button>
+                <button type="button" class="platform" data-platform="Instagram" aria-pressed="false">Instagram</button>
+                <button type="button" class="platform" data-platform="TikTok" aria-pressed="false">TikTok</button>
+                <button type="button" class="platform" data-platform="Other" aria-pressed="false">Other</button>
+              </div>
+            </div>
+            <button class="scan-button" id="scan-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 7v5l3 2"/><path d="m18 3 3 3-3 3"/></svg>
+              Scan for scams
+            </button>
+          </div>
+        </div>
+
+        <section class="result-card" id="result-card" aria-live="polite" hidden>
+          <div class="risk-ring" id="risk-ring">
+            <span id="risk-score">0</span>
+            <small>RISK</small>
+          </div>
+          <div class="result-copy">
+            <div class="result-label" id="result-label">Low risk</div>
+            <h3 id="result-title">This does not show common scam patterns</h3>
+            <ul id="result-signals"></ul>
+          </div>
+        </section>
+
+        <section class="education">
+          <article>
+            <span class="edu-icon">01</span>
+            <h3>Check urgency</h3>
+            <p>Scammers pressure you to act immediately before you can think clearly.</p>
+          </article>
+          <article>
+            <span class="edu-icon">02</span>
+            <h3>Verify the source</h3>
+            <p>Use an official account or website—never a link sent inside a suspicious message.</p>
+          </article>
+          <article>
+            <span class="edu-icon">03</span>
+            <h3>Protect personal data</h3>
+            <p>Never share codes, passwords, IDs, or payment details through chat.</p>
+          </article>
+        </section>
+      </section>
+
+      <section class="guide" id="guide-view" hidden>
+        <div class="eyebrow"><span>COMMUNITY</span> SAFETY GUIDE</div>
+        <h1>Pause. Check. <em>Protect.</em></h1>
+        <div class="guide-grid">
+          <article>
+            <h2>Romance &amp; identity scams</h2>
+            <p>Be cautious of accounts that avoid video calls, claim emergencies, or ask for money after only brief contact.</p>
+          </article>
+          <article>
+            <h2>Job &amp; investment offers</h2>
+            <p>Reject guaranteed-profit promises, paid “training,” crypto transfers, or jobs that require upfront fees.</p>
+          </article>
+          <article>
+            <h2>Account security alerts</h2>
+            <p>Do not enter codes or passwords through a link. Open the platform app directly and verify your security settings.</p>
+          </article>
+          <article>
+            <h2>AI-generated media</h2>
+            <p>Check inconsistent lighting, hands, voices, and backgrounds. Ask a trusted person to verify unusual requests.</p>
+          </article>
+        </div>
+        <button class="scan-button guide-button" type="button" id="return-scanner">Scan a suspicious post</button>
+      </section>
+
+      <section class="directory" id="directory-view" hidden>
+        <div class="eyebrow"><span>COMMUNITY</span> RESOURCE DIRECTORY</div>
+        <h1>Knowledge starts <em>with community.</em></h1>
+        <p class="subtitle">A community-guided place to organize publicly shareable resources, with their stewards and context.</p>
+
+        <div class="directory-notice" role="note">
+          <strong>Local prototype — not a secure community database.</strong>
+          <span>Entries are saved only in this browser. Add public resources only. Do not enter sacred, restricted, personal, or confidential knowledge. This prototype does not verify consent or enforce access permissions.</span>
+        </div>
+
+        <div class="directory-toolbar">
+          <label class="search-wrap" for="resource-search">
+            <span class="visually-hidden">Search community resources</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <input id="resource-search" type="search" placeholder="Search resources…" />
+          </label>
+          <label class="filter-label" for="resource-category-filter">Category</label>
+          <select id="resource-category-filter">
+            <option value="all">All categories</option>
+            <option value="Language">Language</option>
+            <option value="Culture & archives">Culture &amp; archives</option>
+            <option value="Land & environment">Land &amp; environment</option>
+            <option value="Community services">Community services</option>
+            <option value="Learning & research">Learning &amp; research</option>
+          </select>
+          <button class="scan-button add-resource-button" id="open-resource-form" type="button">Add a resource</button>
+        </div>
+
+        <div class="resource-list" id="resource-list" aria-live="polite"></div>
+        <p class="resource-count" id="resource-count"></p>
+
+        <form class="resource-form" id="resource-form" hidden>
+          <div class="form-heading">
+            <div>
+              <span class="step">COMMUNITY SUBMISSION</span>
+              <h2>Add a public resource</h2>
+            </div>
+            <button type="button" class="close-form" id="close-resource-form" aria-label="Close form">×</button>
+          </div>
+          <p>Share only information already approved for public access. Avoid posting traditional knowledge or community records that need permission or protection.</p>
+          <label>
+            Resource name
+            <input name="title" required maxlength="100" placeholder="e.g. Community language learning guide" />
+          </label>
+          <div class="form-row">
+            <label>
+              Category
+              <select name="category" required>
+                <option value="">Choose a category</option>
+                <option>Language</option>
+                <option>Culture & archives</option>
+                <option>Land & environment</option>
+                <option>Community services</option>
+                <option>Learning & research</option>
+              </select>
+            </label>
+            <label>
+              Community or steward
+              <input name="steward" required maxlength="100" placeholder="Who maintains this resource?" />
+            </label>
+          </div>
+          <label>
+            Short description
+            <textarea name="description" required maxlength="400" rows="3" placeholder="Describe the resource without including protected knowledge."></textarea>
+          </label>
+          <label>
+            Public link <span class="optional">(optional)</span>
+            <input name="url" type="url" maxlength="500" placeholder="https://…" />
+          </label>
+          <label class="consent-check">
+            <input name="consent" type="checkbox" required />
+            <span>I have permission to share this resource publicly and confirm it contains no restricted or sensitive community knowledge.</span>
+          </label>
+          <div class="form-actions">
+            <p id="form-message" role="status"></p>
+            <button class="scan-button" type="submit">Save on this device</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built for safer communities. Scanner text and directory entries stay in this browser.</p>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
